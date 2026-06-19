@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LKPD Interaktif — SPtLDV | Matematika Kelas X</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://www.geogebra.org/apps/deployggb.js"></script>
+<style>
+/* ======================== BASE ======================== */
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'Nunito',sans-serif;
+  background:linear-gradient(160deg,#0a0f2e 0%,#0d1f5c 40%,#0a2a6e 70%,#0d1540 100%);
+  min-height:100vh;
+  padding:0 0 3rem;
+  position:relative;
+  overflow-x:hidden;
+}
+
+/* Bintang */
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0;}
+.star{position:absolute;background:#fff;border-radius:50%;animation:twinkle 3s ease-in-out infinite;}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(1);}50%{opacity:.9;transform:scale(1.5);}}
+
+/* Orbs */
+.orb{position:fixed;border-radius:50%;opacity:.07;animation:floatOrb 10s ease-in-out infinite;pointer-events:none;z-index:0;}
+@keyframes floatOrb{0%,100%{transform:translateY(0);}50%{transform:translateY(-24px);}}
+
+/* ======================== HEADER ======================== */
+.hdr{position:relative;z-index:2;text-align:center;padding:2rem 1rem 1rem;}
+.hdr-badge{display:inline-block;background:rgba(255,255,255,.12);color:#fff;font-size:11px;font-weight:700;padding:4px 14px;border-radius:20px;border:1px solid rgba(255,255,255,.25);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;}
+.hdr-title{color:#fff;font-size:28px;font-weight:800;line-height:1.2;text-shadow:0 2px 16px rgba(0,0,0,.4);}
+.hdr-sub{color:rgba(255,255,255,.7);font-size:13px;margin:6px 0 10px;}
+.info-row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:.75rem;}
+.chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.85);font-size:11px;font-weight:500;padding:4px 12px;border-radius:20px;}
+.prog-bar{background:rgba(255,255,255,.12);border-radius:20px;height:5px;max-width:280px;margin:.5rem auto 0;}
+.prog-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#60a5fa,#a78bfa);transition:width .5s;}
+.prog-lbl{font-size:11px;color:rgba(255,255,255,.5);text-align:center;margin-top:4px;}
+
+/* ======================== NAVIGASI ======================== */
+.nav{position:relative;z-index:2;display:flex;max-width:700px;margin:1rem auto 0;background:rgba(255,255,255,.08);border-radius:12px;padding:4px;gap:2px;}
+.ntab{flex:1;padding:9px 4px;background:none;border:none;color:rgba(255,255,255,.55);font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;border-radius:9px;transition:.2s;display:flex;align-items:center;justify-content:center;gap:5px;}
+.ntab.on{background:#fff;color:#1a3a8f;}
+.ntab:hover:not(.on){color:#fff;background:rgba(255,255,255,.12);}
+
+/* ======================== KONTEN ======================== */
+.ca{position:relative;z-index:2;max-width:780px;margin:1.2rem auto 0;padding:0 .75rem;}
+.panel{display:none;}
+.panel.on{display:block;}
+
+/* ======================== CARD ======================== */
+.card{background:rgba(255,255,255,.97);border-radius:16px;padding:1.25rem;margin-bottom:.85rem;}
+.ctitle{font-size:15px;font-weight:700;color:#1a3a8f;margin-bottom:.9rem;display:flex;align-items:center;gap:8px;}
+.cicon{width:28px;height:28px;background:linear-gradient(135deg,#1a3a8f,#2979ff);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;flex-shrink:0;}
+
+/* Tujuan */
+.tlist{list-style:none;}
+.tlist li{display:flex;gap:9px;align-items:flex-start;margin-bottom:9px;font-size:13px;color:#333;line-height:1.5;}
+.tnum{min-width:22px;height:22px;background:#1a3a8f;color:#fff;border-radius:50%;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px;flex-shrink:0;}
+
+/* Formula */
+.fbox{background:#eef2ff;border-left:4px solid #1a3a8f;border-radius:0 8px 8px 0;padding:.85rem 1rem;margin:.6rem 0;}
+.fbox p{font-size:13px;color:#1a3a8f;font-weight:600;margin-bottom:3px;}
+.feq{font-size:14px;color:#333;line-height:2.1;}
+
+/* Steps */
+.slist{counter-reset:s;list-style:none;}
+.slist li{counter-increment:s;display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;font-size:13px;color:#333;line-height:1.5;}
+.slist li::before{content:counter(s);min-width:21px;height:21px;background:#2979ff;color:#fff;border-radius:50%;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px;flex-shrink:0;}
+
+/* Contoh */
+.cbox{background:#fffbeb;border:1px solid #fcd34d;border-radius:10px;padding:.9rem;margin-top:.5rem;}
+.cbox .clbl{font-size:10px;font-weight:700;color:#b45309;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px;}
+.cbox p{font-size:13px;color:#333;line-height:1.6;}
+.code-box{background:#f5f7ff;border-radius:8px;padding:8px 12px;font-family:'Courier New',monospace;font-size:13px;color:#1a3a8f;margin-bottom:10px;border:1px solid #dde3ff;}
+
+/* Tip */
+.tip{background:linear-gradient(90deg,#eef2ff,#f3e8ff);border-radius:9px;padding:9px 12px;font-size:12px;color:#1a3a8f;margin-top:.75rem;line-height:1.5;}
+
+/* Section header */
+.sec-hd{font-size:11px;font-weight:700;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;padding-left:2px;}
+
+/* ======================== SOAL ======================== */
+.sq{background:rgba(255,255,255,.97);border-radius:14px;padding:1.1rem;margin-bottom:.75rem;}
+.sq-hdr{display:flex;align-items:center;gap:8px;margin-bottom:9px;}
+.sqn{background:linear-gradient(135deg,#1a3a8f,#2979ff);color:#fff;font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px;}
+.sql{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;}
+.lc2{background:#d1fae5;color:#065f46;}
+.lc3{background:#dbeafe;color:#1e3a8a;}
+.lc4{background:#fef3c7;color:#92400e;}
+.lc5{background:#fce7f3;color:#831843;}
+.sctx{font-size:13px;color:#222;line-height:1.55;margin-bottom:9px;}
+.sc-story{background:#fef9ec;border-left:3px solid #f59e0b;border-radius:0 8px 8px 0;padding:8px 10px;font-size:13px;color:#333;line-height:1.55;margin-bottom:9px;}
+
+/* Opsi */
+.opts{list-style:none;}
+.opts li{margin-bottom:5px;}
+.ob{width:100%;text-align:left;padding:7px 11px;background:#f5f7ff;border:1.5px solid #dde3ff;border-radius:8px;cursor:pointer;font-family:inherit;font-size:12.5px;color:#333;transition:.15s;display:flex;align-items:center;gap:8px;}
+.ob:hover{background:#e8ecff;border-color:#2979ff;}
+.ob.cor{background:#f0fdf4;border-color:#22c55e;color:#14532d;}
+.ob.wrg{background:#fff1f2;border-color:#ef4444;color:#7f1d1d;}
+.ob:disabled{cursor:default;}
+.olbl{min-width:21px;height:21px;background:#1a3a8f;color:#fff;border-radius:50%;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ob.cor .olbl{background:#22c55e;}
+.ob.wrg .olbl{background:#ef4444;}
+.fb{margin-top:7px;padding:7px 10px;border-radius:8px;font-size:12px;font-weight:500;display:none;}
+.fb.on{display:block;}
+.fb.cor{background:#f0fdf4;color:#14532d;}
+.fb.wrg{background:#fff1f2;color:#7f1d1d;}
+
+/* ======================== GRAFIK ======================== */
+#p-grafik{padding-bottom:1rem;}
+
+/* Tab aktivitas */
+.g-tabs{display:flex;gap:4px;margin-bottom:12px;flex-wrap:wrap;position:relative;z-index:2;}
+.g-tab{padding:7px 13px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);border-radius:20px;cursor:pointer;font-family:inherit;font-size:11px;font-weight:700;color:rgba(255,255,255,.75);transition:.2s;}
+.g-tab.on{background:#fff;color:#1a3a8f;border-color:#fff;}
+.g-tab:hover:not(.on){background:rgba(255,255,255,.2);color:#fff;}
+
+/* Panel aktivitas */
+.g-act{display:none;}
+.g-act.on{display:block;}
+
+/* System display */
+.g-sys{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:10px 16px;font-family:'Courier New',monospace;font-size:14px;color:#fff;font-weight:700;margin-bottom:14px;letter-spacing:.5px;}
+
+/* Layout grafik: 2 kolom */
+.g-layout{display:grid;grid-template-columns:230px 1fr;gap:14px;align-items:start;}
+@media(max-width:620px){.g-layout{grid-template-columns:1fr;}}
+
+/* Panel kontrol */
+.g-ctrl{background:rgba(255,255,255,.97);border-radius:14px;padding:1rem;}
+.g-ctrl-title{font-size:12px;font-weight:700;color:#1a3a8f;margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px;}
+
+/* Baris pertidaksamaan */
+.ineq-row{display:flex;align-items:center;gap:5px;margin-bottom:8px;flex-wrap:wrap;}
+.ineq-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.ineq-lbl{font-size:11px;font-weight:700;color:#555;min-width:18px;}
+.ineq-row input[type=number]{width:46px;padding:4px 6px;border:1.5px solid #dde3ff;border-radius:6px;font-family:inherit;font-size:12px;color:#333;text-align:center;}
+.ineq-row input[type=number]:focus{outline:none;border-color:#2979ff;}
+.ineq-row select{padding:4px 5px;border:1.5px solid #dde3ff;border-radius:6px;font-family:inherit;font-size:12px;color:#1a3a8f;background:#f5f7ff;cursor:pointer;}
+.ineq-txt{font-size:12px;color:#555;font-weight:600;}
+
+/* Tombol aksi */
+.btn-draw{width:100%;padding:8px;background:linear-gradient(135deg,#1a3a8f,#2979ff);border:none;color:#fff;border-radius:9px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;margin-top:4px;transition:.2s;}
+.btn-draw:hover{opacity:.88;}
+.btn-reset{width:100%;padding:6px;background:#f1f5f9;border:1.5px solid #dde3ff;color:#555;border-radius:9px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;margin-top:5px;}
+.btn-reset:hover{background:#e8ecff;}
+
+/* Uji titik */
+.uji-wrap{margin-top:12px;padding-top:10px;border-top:1px solid #eee;}
+.uji-lbl{font-size:11px;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;}
+.uji-row{display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
+.uji-row input{width:48px;padding:4px 6px;border:1.5px solid #dde3ff;border-radius:6px;font-family:inherit;font-size:12px;text-align:center;}
+.uji-row span{font-size:13px;color:#555;}
+.btn-uji{padding:5px 11px;background:#1a3a8f;border:none;color:#fff;border-radius:7px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;}
+.uji-result{margin-top:6px;font-size:12px;padding:6px 9px;border-radius:7px;display:none;}
+.uji-result.ok{display:block;background:#f0fdf4;color:#14532d;border:1px solid #bbf7d0;}
+.uji-result.no{display:block;background:#fff1f2;color:#7f1d1d;border:1px solid #fecaca;}
+
+/* Canvas grafik */
+.cv-wrap{background:rgba(255,255,255,.97);border-radius:14px;padding:.75rem;overflow:hidden;}
+canvas.gcv{width:100%;border-radius:9px;border:1px solid #e4e8f7;display:block;background:#f8faff;}
+.cv-info{font-size:11px;color:#888;margin-top:6px;text-align:center;font-style:italic;}
+
+/* Info titik pojok */
+.corner-info{background:#eef2ff;border-radius:8px;padding:8px 10px;margin-top:8px;font-size:12px;color:#1a3a8f;}
+.corner-info strong{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;color:#555;}
+
+/* GeoGebra */
+.ggb-section{margin-top:14px;}
+.ggb-header{background:#eef2ff;border-radius:10px 10px 0 0;padding:9px 13px;border:1.5px solid #dde3ff;border-bottom:none;display:flex;align-items:center;gap:8px;}
+.ggb-header-title{font-size:12px;font-weight:700;color:#1a3a8f;}
+.ggb-header-sub{font-size:11px;color:#666;margin-left:auto;}
+.ggb-container{border:1.5px solid #dde3ff;border-top:none;border-radius:0 0 10px 10px;overflow:hidden;background:#fff;}
+
+/* Pertanyaan grafik */
+.gq-box{background:rgba(255,255,255,.97);border-radius:12px;padding:1rem;margin-top:10px;}
+.gq-title{font-size:13px;font-weight:700;color:#1a3a8f;margin-bottom:8px;}
+.gq-btn{display:block;width:100%;text-align:left;padding:8px 12px;margin-bottom:5px;background:#f5f7ff;border:1.5px solid #dde3ff;border-radius:8px;cursor:pointer;font-family:inherit;font-size:12.5px;color:#333;transition:.15s;}
+.gq-btn:hover:not(:disabled){background:#e8ecff;border-color:#2979ff;}
+.gq-btn.cor{background:#f0fdf4;border-color:#22c55e;color:#14532d;font-weight:600;}
+.gq-btn.wrg{background:#fff1f2;border-color:#ef4444;color:#7f1d1d;}
+.gq-btn:disabled{cursor:default;}
+
+/* Tantangan */
+.challenge-card{background:rgba(109,40,217,.12);border:1.5px solid rgba(167,139,250,.35);border-radius:16px;padding:1.25rem;margin-top:10px;}
+.challenge-title{font-size:15px;font-weight:700;color:#c4b5fd;margin-bottom:8px;}
+.challenge-sys{background:rgba(109,40,217,.2);border-radius:8px;padding:9px 13px;font-family:'Courier New',monospace;font-size:13px;color:#e9d5ff;font-weight:700;margin-bottom:12px;}
+
+/* ======================== NILAI ======================== */
+.sco-wrap{text-align:center;padding:1.5rem 1rem;}
+.sco-circ{width:130px;height:130px;border-radius:50%;background:linear-gradient(135deg,#1a3a8f,#2979ff);border:3px solid rgba(255,255,255,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 1.25rem;animation:pulse2 2.5s ease-in-out infinite;}
+@keyframes pulse2{0%,100%{transform:scale(1);}50%{transform:scale(1.04);}}
+.sco-n{font-size:42px;font-weight:800;color:#fff;line-height:1;}
+.sco-l{font-size:11px;color:rgba(255,255,255,.7);}
+.sco-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:300px;margin:0 auto 1rem;}
+.sc2{background:rgba(255,255,255,.97);border-radius:11px;padding:10px;text-align:center;}
+.sc2-n{font-size:22px;font-weight:700;}
+.sc2-l{font-size:10px;color:#666;margin-top:2px;}
+.n-cor{color:#16a34a;}
+.n-wrg{color:#dc2626;}
+.n-un{color:#9ca3af;}
+.rbtn{background:linear-gradient(135deg,#1a3a8f,#2979ff);border:none;color:#fff;padding:11px 28px;border-radius:28px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(41,121,255,.35);}
+.smsg{color:rgba(255,255,255,.8);font-size:13px;font-weight:500;margin-bottom:1rem;}
+
+/* Responsive */
+@media(max-width:600px){
+  .hdr-title{font-size:21px;}
+  .nav .ntab span{display:none;}
+  .g-tabs{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px;}
+  .g-tab{white-space:nowrap;}
+}
+</style>
+</head>
+<body>
+
+<div id="stars"></div>
+<div class="orb" style="width:220px;height:220px;background:#fff;top:-70px;left:-70px;"></div>
+<div class="orb" style="width:160px;height:160px;background:#fff;top:12%;right:-55px;animation-delay:3s;"></div>
+<div class="orb" style="width:90px;height:90px;background:#fff;bottom:20%;left:2%;animation-delay:5s;border-radius:40%;"></div>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-badge">Matematika — Kelas X</div>
+  <div class="hdr-title">Sistem Pertidaksamaan<br>Linear Dua Variabel</div>
+  <div class="hdr-sub">LKPD Interaktif — SPtLDV</div>
+  <div class="info-row">
+    <span class="chip">⏱ 90 menit</span>
+    <span class="chip">👥 Individu / Kelompok</span>
+    <span class="chip">📊 Grafik Interaktif + GeoGebra</span>
+  </div>
+  <div class="prog-bar"><div class="prog-fill" id="pf" style="width:0%"></div></div>
+  <div class="prog-lbl" id="pl">0 dari 20 soal dijawab</div>
+</div>
+
+<!-- NAVIGASI -->
+<div class="nav">
+  <button class="ntab on" onclick="goTab('materi',this)">📚 Materi</button>
+  <button class="ntab" onclick="goTab('soal-cerita',this)">📖 Soal Cerita</button>
+  <button class="ntab" onclick="goTab('latihan',this)">✏️ Latihan PG</button>
+  <button class="ntab" onclick="goTab('grafik',this)">📈 Grafik</button>
+  <button class="ntab" onclick="goTab('nilai',this)">🏆 Nilai</button>
+</div>
+
+<div class="ca">
+
+<!-- ==================== MATERI ==================== -->
+<div id="p-materi" class="panel on">
+
+  <div class="card">
+    <div class="ctitle"><div class="cicon">🎯</div>Tujuan Pembelajaran</div>
+    <ul class="tlist">
+      <li><span class="tnum">1</span>Membuat model matematika dari masalah kontekstual yang berkaitan dengan SPtLDV.</li>
+      <li><span class="tnum">2</span>Menentukan daerah penyelesaian SPtLDV pada bidang Cartesius.</li>
+      <li><span class="tnum">3</span>Mengidentifikasi titik yang memenuhi atau tidak memenuhi suatu SPtLDV.</li>
+      <li><span class="tnum">4</span>Menyelesaikan masalah kontekstual menggunakan SPtLDV.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="ctitle"><div class="cicon">📐</div>Pengingat Konsep SPtLDV</div>
+    <p style="font-size:13px;color:#555;line-height:1.6;margin-bottom:10px">
+      SPtLDV adalah kumpulan dua atau lebih pertidaksamaan linear dua variabel yang harus dipenuhi secara bersamaan (irisan semua daerah penyelesaian).
+    </p>
+    <div class="fbox">
+      <p>Bentuk umum pertidaksamaan linear dua variabel:</p>
+      <div class="feq">
+        ax + by &lt; c &nbsp;|&nbsp; ax + by &gt; c<br>
+        ax + by ≤ c &nbsp;|&nbsp; ax + by ≥ c
+      </div>
+      <p style="margin-top:8px;font-size:12px;color:#555;font-weight:400">
+        dengan a, b, c ∈ ℝ; a dan b tidak keduanya nol; x, y adalah variabel.
+      </p>
+    </div>
+    <div class="tip">
+      <strong>Kata kunci penting:</strong><br>
+      "Tidak lebih dari / maksimal / paling banyak" → <strong>≤</strong><br>
+      "Paling sedikit / minimal / tidak kurang dari" → <strong>≥</strong><br>
+      "Kurang dari" → <strong>&lt;</strong> &nbsp;|&nbsp; "Lebih dari" → <strong>&gt;</strong>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle"><div class="cicon">📋</div>Langkah Menentukan Daerah Penyelesaian</div>
+    <ol class="slist">
+      <li>Ubah pertidaksamaan menjadi persamaan garis: <strong>ax + by = c</strong></li>
+      <li>Tentukan titik potong sumbu X (y = 0) → (c/a, 0) dan sumbu Y (x = 0) → (0, c/b)</li>
+      <li>Gambar garis batas — <em>putus-putus</em> untuk &lt; atau &gt;, <em>garis tegas</em> untuk ≤ atau ≥</li>
+      <li>Pilih titik uji, biasanya (0, 0) jika tidak berada pada garis</li>
+      <li>Substitusikan ke pertidaksamaan — jika benar → daerah yang memuat titik uji adalah penyelesaian</li>
+      <li>Arsirlah daerah penyelesaian</li>
+      <li>Untuk SPtLDV → ambil <strong>irisan</strong> semua daerah penyelesaian</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <div class="ctitle"><div class="cicon">💡</div>Contoh Soal Lengkap</div>
+    <p style="font-size:13px;color:#333;margin-bottom:8px">Tentukan daerah penyelesaian dari sistem:</p>
+    <div class="code-box">x + y ≤ 6<br>2x + y ≤ 8<br>x ≥ 0 ,&nbsp; y ≥ 0</div>
+    <div class="cbox">
+      <div class="clbl">Penyelesaian</div>
+      <p>
+        <strong>Garis 1:</strong> x + y = 6 → titik potong (6, 0) dan (0, 6)<br>
+        <strong>Garis 2:</strong> 2x + y = 8 → titik potong (4, 0) dan (0, 8)<br><br>
+        <strong>Uji titik (0, 0):</strong><br>
+        0 + 0 = 0 ≤ 6 ✓ &nbsp;|&nbsp; 2(0) + 0 = 0 ≤ 8 ✓<br><br>
+        <strong>Titik potong dua garis</strong> (eliminasi):<br>
+        (2x + y) − (x + y) = 8 − 6 → x = 2 → y = 4<br>
+        Titik pojok: <strong>(2, 4)</strong><br><br>
+        <strong>DHP</strong> adalah daerah segiempat pada Kuadran I yang dibatasi oleh keempat pertidaksamaan.
+      </p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ctitle"><div class="cicon">🏪</div>Membuat Model Matematika Kontekstual</div>
+    <ol class="slist">
+      <li>Identifikasi variabel: tentukan apa yang dimisalkan sebagai x dan y</li>
+      <li>Susun informasi dalam tabel jika ada beberapa kendala</li>
+      <li>Terjemahkan setiap kalimat/kendala menjadi pertidaksamaan</li>
+      <li>Tuliskan syarat non-negatif (x ≥ 0, y ≥ 0) bila berkaitan dengan jumlah benda</li>
+    </ol>
+    <div class="tip">
+      <strong>Contoh cepat:</strong> "Sebuah toko memproduksi kue A (x) dan kue B (y), total maksimal 50 buah, kue A minimal 10 buah"
+      → <strong>x + y ≤ 50</strong> dan <strong>x ≥ 10</strong>
+    </div>
+  </div>
+
+</div><!-- /p-materi -->
+
+<!-- ==================== SOAL CERITA ==================== -->
+<div id="p-soal-cerita" class="panel">
+  <div class="sec-hd">Soal Cerita Kontekstual — HOTS</div>
+  <div id="sc-container"></div>
+</div>
+
+<!-- ==================== LATIHAN PG ==================== -->
+<div id="p-latihan" class="panel">
+  <div class="sec-hd">Latihan Pilihan Ganda</div>
+  <div id="lt-container"></div>
+</div>
+
+<!-- ==================== GRAFIK ==================== -->
+<div id="p-grafik" class="panel">
+
+  <!-- Tab navigasi grafik -->
+  <div class="g-tabs">
+    <button class="g-tab on" onclick="switchAkt(0,this)">Aktivitas 1</button>
+    <button class="g-tab" onclick="switchAkt(1,this)">Aktivitas 2</button>
+    <button class="g-tab" onclick="switchAkt(2,this)">Aktivitas 3</button>
+    <button class="g-tab" onclick="switchAkt(3,this)">Aktivitas 4</button>
+    <button class="g-tab" onclick="switchAkt(4,this)">🌟 Tantangan</button>
+  </div>
+
+  <!-- AKTIVITAS 1: x+y≤10, x+2y≤12 -->
+  <div id="gakt0" class="g-act on">
+    <div class="g-sys">{ x + y ≤ 10 &nbsp; dan &nbsp; x + 2y ≤ 12 }</div>
+    <div class="g-layout">
+      <div class="g-ctrl">
+        <div class="g-ctrl-title">⚙️ Atur Pertidaksamaan</div>
+        <div class="ineq-row">
+          <span class="ineq-dot" style="background:#1a73e8"></span>
+          <span class="ineq-lbl">P1:</span>
+          <input type="number" id="a0_1" value="1" step="0.5">
+          <span class="ineq-txt">x +</span>
+          <input type="number" id="b0_1" value="1" step="0.5">
+          <span class="ineq-txt">y</span>
+          <select id="s0_1"><option value="le">≤</option><option value="ge">≥</option></select>
+          <input type="number" id="c0_1" value="10">
+        </div>
+        <div class="ineq-row">
+          <span class="ineq-dot" style="background:#d93025"></span>
+          <span class="ineq-lbl">P2:</span>
+          <input type="number" id="a0_2" value="1" step="0.5">
+          <span class="ineq-txt">x +</span>
+          <input type="number" id="b0_2" value="2" step="0.5">
+          <span class="ineq-txt">y</span>
+          <select id="s0_2"><option value="le">≤</option><option value="ge">≥</option></select>
+          <input type="number" id="c0_2" value="12">
+        </div>
+        <button class="btn-draw" onclick="drawAct(0)">🎨 Gambar Grafik</button>
+        <button class="btn-reset" onclick="resetAct(0)">↺ Reset</button>
+        <div class="uji-wrap">
+          <div class="uji-lbl">📍 Uji Titik</div>
+          <div class="uji-row">
+            <span>(</span>
+            <input type="number" id="tx0" value="2">
+            <span>,</span>
+            <input type="number" id="ty0" value="3">
+            <span>)</span>
+            <button class="btn-uji" onclick="ujiTitik(0)">Uji</button>
+          </div>
+          <div class="uji-result" id="ur0"></div>
+        </div>
+      </div>
+      <div class="cv-wrap">
+        <canvas class="gcv" id="cv0" width="480" height="380"></canvas>
+        <div class="cv-info" id="ci0">Klik "Gambar Grafik" untuk menampilkan DHP.</div>
+        <div class="corner-info" id="corners0" style="display:none">
+          <strong>Titik Pojok DHP:</strong>
+          <span id="corner-list0"></span>
+        </div>
+      </div>
+    </div>
+    <div class="ggb-section">
+      <div class="ggb-header">
+        <span>📐</span>
+        <span class="ggb-header-title">GeoGebra — Aktivitas 1</span>
+        <span class="ggb-header-sub">Verifikasi grafik dengan GeoGebra interaktif</span>
+      </div>
+      <div class="ggb-container"><div id="ggb0" style="height:360px;"></div></div>
+    </div>
+    <div class="gq-box">
+      <div class="gq-title">🧩 Pertanyaan: Titik mana yang berada di dalam DHP?</div>
+      <button class="gq-btn" onclick="ansGQ(this,'cor','✓ Benar! (2,3): 2+3=5≤10 ✓ dan 2+6=8≤12 ✓. Memenuhi keduanya.')">A. (2, 3)</button>
+      <button class="gq-btn" onclick="ansGQ(this,'wrg','✗ (5,6): 5+6=11 > 10. Tidak memenuhi P1.')">B. (5, 6)</button>
+      <button class="gq-btn" onclick="ansGQ(this,'wrg','✗ (0,7): 0+14=14 > 12. Tidak memenuhi P2.')">C. (0, 7)</button>
+      <button class="gq-btn" onclick="ansGQ(this,'cor','✓ Benar! (8,2): 8+2=10≤10 ✓ dan 8+4=12≤12 ✓. Titik pojok DHP!')">D. (8, 2)</button>
+    </div>
+  </div>
+
+  <!-- AKTIVITAS 2: x+y≤12, x≥3 -->
+  <div id="gakt1" class="g-act">
+    <div class="g-sys">{ x + y ≤ 12 &nbsp; dan &nbsp; x ≥ 3 }</div>
+    <div class="g-layout">
+      <div class="g-ctrl">
+        <div class="g-ctrl-title">⚙️ Atur Pertidaksamaan</div>
+        <div class="ineq-row">
+          <span class="ineq-dot" style="background:#1a73e8"></span>
+          <span class="ineq-lbl">P1:</span>
+          <input type="number" id="a1_1" value="1">
+          <span class="ineq-txt">x +</span>
+          <input type="number" id="b1_1" value="1">
+          <span class="ineq-txt">y</span>
+          <select id="s1_1"><option value="le">≤</option><option value="ge">≥</option></select>
+          <input type="number" id="c1_1" value="12">
+        </div>
+        <div class="ineq-row">
+          <span class="ineq-dot" style="background:#d93025"></span>
+          <span class="ineq-lbl">P2:</span>
+          <input type="number" id="a1_2" value="1">
+          <span class="ineq-txt">x +</span>
+          <input type="number" id="b1_2" value="0">
+          <span class="ineq-txt">y</span>
+          <select id="s1_2"><option value="le">≤</option><option value="ge" selected>≥</option></select>
+          <input type="number" id="c1_2" value="3">
+        </div>
+        <button class="btn-draw" onclick="drawAct(1)">🎨 Gambar Grafik</button>
+        <button class="btn-reset" onclick="resetAct(1)">↺ Reset</button>
+        <div class="uji-wrap">
+          <div class="uji-lbl">📍 Uji Titik</div>
+          <div class="uji-row">
+            <span>(</span>
+            <input type="number" id="tx1" value="5">
+            <span>,</span>
+            <input type="number" id="ty1" value="4">
+            <span>)</span>
+            <button class="btn-uji" onclick="ujiTitik(1)">Uji</button>
+          </div>
+          <div class="uji-result" id="ur1"></div>
+        </div>
+      </div>
+      <div class="cv-wrap">
+        <canvas class="gcv" id="cv1" width="480" height="380"></canvas>
+        <div class="cv-info" id="ci1">Klik "Gambar Grafik" untuk menampilkan DHP.</div>
+        <div class="corner-info" id="corners1" style="display:none">
+          <strong>Titik Pojok DHP:</strong>
+          <span id="corner-list1"></span>
+        </div>
+      </div>
+    </div>
+    <div class="ggb-section">
+      <div class="ggb-header">
+        <span>📐</span>
+        <span class="ggb-header-title">GeoGebra — Aktivitas 2</span>
+        <span class="ggb-header-sub">Amati perbedaan daerah saat tanda ≤ dan ≥ dikombinasikan</span>
+      </div>
+      <div class="ggb-container"><div id="ggb1" style="height:360px;"></div></div>
+    </div>
+    <div class="gq-box">
+      <div class="gq-title">🧩 Titik mana yang TIDAK memenuhi sistem ini?</div>
+      <button class="gq-btn" onclick="ansGQ(this,'wrg','✗ (3,9): 3+9=12≤12 ✓ dan x=3≥3 ✓. Memenuhi keduanya.')">A. (3, 9)</button>
+      <button class="gq-btn" onclick="ansGQ(this,'cor','✓ Benar! (2,5): x=2 < 3. Tidak memenuhi x ≥ 3.')">B. (2, 5)</button>
+      <button class="gq-btn" onclick="ansGQ(this,'wrg','✗ (6,4): 6+4=10≤12 ✓ dan x=6≥3 ✓. Memenuhi keduanya.')">C. (6, 4)</button>
+      <button class="gq-btn" onclick="ansGQ(this,'wrg','✗ (3,0): 3+0=3≤12 ✓ dan x=3≥3 ✓. Memenuhi keduanya.')">D. (3, 0)</button>
+    </div>
+  </div>
+
+  <!-- AKTIVITAS 3: x+y≥8, y≤5 -->
+  <div id="gakt2" class="g-act">
+    <div class="g-sys">{ x + y ≥ 8 &nbsp; dan &nbsp; y ≤ 5 }</div>
+    <div class="g-layout">
+      <div class="g-ctrl">
+        <div class="g-ctrl-title">⚙️ Atur Pertidaksamaan</div>
+        <div class="ineq-row">
+          <span class="ineq-dot" style="background:#1a73e8"></span>
+          <span class="ineq-lbl">P1:</span>
+          <input type="number" id="a2_1" value="1">
+          <span class="ineq-txt">x +</span>
+          <input type="number" id="b2_1" value="1">
+          <span class="ineq-txt">y</span>
+          <select id="s2_1"><option value="le">≤</option><option value="ge" selected>≥</option></select>
+          <input type="number" id="c2_1" value="8">
+        </div>
+        <div class="ineq-row">
+          <span class="ineq-dot" style="background:#d93025"></span>
+          <span class="ineq-lbl">P2:</span>
+          <input type="number" id="a2_2" value="0">
+          <span class="ineq-txt">x +</span>
+          <input type="number" id="b2_2" value="1">
+          <span class="ineq-txt">y</span>
+          <select id="s2_2"><option value="le" selected>≤</option><option value="ge">≥</option></select>
+          <input type="number" id="c2_2" value="5">
+        </div>
+        <button class="btn-draw" onclick="drawAct(2)">🎨 Gambar Grafik</button>
+        <button class="btn-reset" onclick="resetAct(2)">↺ Reset</button>
+        <div class="uji-wrap">
+          <div class="uji-lbl">📍 Uji Titik</div>
+          <div class="uji-row">
+            <span>(</span>
+            <input type="number" id="tx2" value="4">
+            <span>,</span>
+            <input type="number" id="ty2" value="4">
+            <span>)</span>
+            <button class="btn-uji" onclick="ujiTitik(2)">Uji</button>
+          </div>
+          <div class="uji-result" id="ur2"></div>
+        </div>
+      </div>
+      <div class="cv-wrap">
+        <canvas class="gcv" id="cv2" width="480" height="380"></canvas>
+        <div class="cv-info" id="ci2">Klik "Gambar Grafik" untuk menampilkan DHP.</div>
+        <div class="corner-info" id="corners2" style="display:none">
+          <strong>Titik Pojok DHP:</strong>
+          <span id="corner-list2"></span>
+        </div>
+      </div>
+    </div>
+    <div class="ggb-section">
+      <div class="ggb-header">
+        <span>📐</span>
+        <span class="ggb-header-title">GeoGebra — Aktivitas 3</span>
+        <span class="ggb-header-sub">Perhatikan posisi arsiran ≥ (di atas garis)</span>
+      </div>
+      <div class="ggb-container"><div id="ggb2" style="height:360px;"></div></div>
+    </div>
+    <div class="gq-box">
+      <div class="gq-title">🧩 Titik pojok DHP dari sistem ini adalah…</div>
+      <button class="gq-btn" onclick="ansGQ(this,'wrg','✗ (8,0) dan (0,8): titik (0,8) tidak memenuhi y≤5.')">A. (8,0) dan (0,8)</button>
+      <button class="gq-btn" onclick="ansGQ(this,'cor','✓ Benar! Titik pojok: (3,5), (8,0). Irisan garis x+y=8 dan y=5 di (3,5).')">B. (3,5) dan (8,0)</button>
+      <button class="gq-btn" onclick="ansGQ(this,'wrg','✗ (3,5) saja bukan satu-satunya pojok; DHP juga berbatas di (8,0).')">C. (3,5) saja</button>
+      <button class="gq-btn" onclick="ansGQ(this,'wrg','✗ (0,5) tidak memenuhi x+y≥8 karena 0+5=5 < 8.')">D. (0,5) dan (8,0)</button>
+    </div>
+  </div>
+
+  <!-- AKTIVITAS 4: x≥3, y≥2 -->
+  <div id="gakt3" class="g-act">
+    <div class="g-sys">{ x ≥ 3 &nbsp; dan &nbsp; y ≥ 2 }</div>
+    <div class="g-layout">
+      <div class="g-ctrl">
+        <div class="g-ctrl-title">⚙️ Atur Pertidaksamaan</div>
+        <div class="ineq-row">
+          <span class="ineq-dot" style="background:#1a73e8"></span>
+          <span class="ineq-lbl">P1:</span>
+          <input type="number" id="a3_1" value="1">
+          <span class="ineq-txt">x +</span>
+          <input type="number" id="b3_1" value="0">
+          <span class="ineq-txt">y</span>
+          <select id="s3_1"><option value="le">≤</option><option value="ge" selected>≥</option></select>
+          <input type="number" id="c3_1" value="3">
+        </div>
+        <div class="ineq-row">
+          <span class="ineq-dot" style="background:#d93025"></span>
+          <span class="ineq-lbl">P2:</span>
+          <input type="number" id="a3_2" value="0">
+          <span class="ineq-txt">x +</span>
+          <input type="number" id="b3_2" value="1">
+          <span class="ineq-txt">y</span>
+          <select id="s3_2"><option value="le">≤</option><option value="ge" selected>≥</option></select>
+          <input type="number" id="c3_2" value="2">
+        </div>
+        <button class="btn-draw" onclick="drawAct(3)">🎨 Gambar Grafik</button>
+        <button class="btn-reset" onclick="resetAct(3)">↺ Reset</button>
+        <div class="uji-wrap">
+          <div class="uji-lbl">📍 Uji Titik</div>
+          <div class="uji-row">
+            <span>(</span>
+            <input type="number" id="tx3" value="4">
+            <span>,</span>
+            <input type="number" id="ty3" value="3">
+            <span>)</span>
+            <button class="btn-uji" onclick="ujiTitik(3)">Uji</button>
+          </div>
+          <div class="uji-result" id="ur3"></div>
+        </div>
+      </div>
+      <div class="cv-wrap">
+        <canvas class="gcv" id="cv3" width="480" height="380"></canvas>
+        <div class="cv-info" id="ci3">Klik "Gambar Grafik" untuk menampilkan DHP.</div>
+        <div class="corner-info" id="corners3" style="display:none">
+          <strong>Titik Pojok DHP:</strong>
+          <span id="corner-list3"></span>
+        </div>
+      </div>
+    </div>
+    <div class="ggb-section">
+      <div class="ggb-header">
+        <span>📐</span>
+        <span class="ggb-header-title">GeoGebra — Aktivitas 4</span>
+        <span class="ggb-header-sub">Sistem dua garis vertikal & horizontal</span>
+      </div>
+      <div class="ggb-container"><div id="ggb3" style="height:360px;"></div></div>
+    </div>
+    <div class="gq-box">
+      <div class="gq-title">🧩 Sistem {x ≥ 3, y ≥ 2} menghasilkan daerah penyelesaian yang…</div>
+      <button class="gq-btn" onclick="ansGQ(this,'wrg','✗ Daerahnya tidak terbatas (tidak ada batas atas).')">A. Berbentuk segitiga tertutup</button>
+      <button class="gq-btn" onclick="ansGQ(this,'cor','✓ Benar! DHP adalah daerah tak terbatas di kuadran kanan-atas dari titik (3,2).')">B. Tak terbatas ke kanan atas mulai titik (3,2)</button>
+      <button class="gq-btn" onclick="ansGQ(this,'wrg','✗ Ada penyelesaian — daerahnya luas tapi ada batas bawah dan kiri.')">C. Tidak memiliki penyelesaian</button>
+      <button class="gq-btn" onclick="ansGQ(this,'wrg','✗ Hanya satu titik (3,2) saja tidak benar; seluruh daerah di kanan-atas adalah DHP.')">D. Hanya titik (3,2)</button>
+    </div>
+  </div>
+
+  <!-- AKTIVITAS 5: Tantangan 3 pertidaksamaan -->
+  <div id="gakt4" class="g-act">
+    <div class="challenge-card">
+      <div class="challenge-title">🌟 Tantangan Akhir — Sistem 3 Pertidaksamaan</div>
+      <div class="challenge-sys">{ x + y ≤ 15 &nbsp;,&nbsp; x ≥ 4 &nbsp;,&nbsp; y ≥ 3 }</div>
+    </div>
+    <div class="g-layout">
+      <div class="g-ctrl">
+        <div class="g-ctrl-title">⚙️ Atur (3 Pertidaksamaan)</div>
+        <div class="ineq-row">
+          <span class="ineq-dot" style="background:#1a73e8"></span>
+          <span class="ineq-lbl">P1:</span>
+          <input type="number" id="a4_1" value="1">
+          <span class="ineq-txt">x +</span>
+          <input type="number" id="b4_1" value="1">
+          <span class="ineq-txt">y</span>
+          <select id="s4_1"><option value="le">≤</option><option value="ge">≥</option></select>
+          <input type="number" id="c4_1" value="15">
+        </div>
+        <div class="ineq-row">
+          <span class="ineq-dot" style="background:#d93025"></span>
+          <span class="ineq-lbl">P2:</span>
+          <input type="number" id="a4_2" value="1">
+          <span class="ineq-txt">x +</span>
+          <input type="number" id="b4_2" value="0">
+          <span class="ineq-txt">y</span>
+          <select id="s4_2"><option value="le">≤</option><option value="ge" selected>≥</option></select>
+          <input type="number" id="c4_2" value="4">
+        </div>
+        <div class="ineq-row">
+          <span class="ineq-dot" style="background:#1e8e3e"></span>
+          <span class="ineq-lbl">P3:</span>
+          <input type="number" id="a4_3" value="0">
+          <span class="ineq-txt">x +</span>
+          <input type="number" id="b4_3" value="1">
+          <span class="ineq-txt">y</span>
+          <select id="s4_3"><option value="le">≤</option><option value="ge" selected>≥</option></select>
+          <input type="number" id="c4_3" value="3">
+        </div>
+        <button class="btn-draw" onclick="drawAct(4)">🎨 Gambar Grafik</button>
+        <button class="btn-reset" onclick="resetAct(4)">↺ Reset</button>
+        <div class="uji-wrap">
+          <div class="uji-lbl">📍 Uji Titik</div>
+          <div class="uji-row">
+            <span>(</span>
+            <input type="number" id="tx4" value="5">
+            <span>,</span>
+            <input type="number" id="ty4" value="7">
+            <span>)</span>
+            <button class="btn-uji" onclick="ujiTitik(4)">Uji</button>
+          </div>
+          <div class="uji-result" id="ur4"></div>
+        </div>
+      </div>
+      <div class="cv-wrap">
+        <canvas class="gcv" id="cv4" width="480" height="380"></canvas>
+        <div class="cv-info" id="ci4">Klik "Gambar Grafik" untuk menampilkan DHP.</div>
+        <div class="corner-info" id="corners4" style="display:none">
+          <strong>Titik Pojok DHP:</strong>
+          <span id="corner-list4"></span>
+        </div>
+      </div>
+    </div>
+    <div class="ggb-section">
+      <div class="ggb-header" style="background:#ede9fe;border-color:#c4b5fd;">
+        <span>📐</span>
+        <span class="ggb-header-title" style="color:#6d28d9;">GeoGebra — Tantangan Akhir</span>
+        <span class="ggb-header-sub">Masukkan 3 pertidaksamaan dan temukan irisan</span>
+      </div>
+      <div class="ggb-container" style="border-color:#c4b5fd;">
+        <div id="ggb4" style="height:400px;"></div>
+      </div>
+    </div>
+    <div class="gq-box" style="border:1.5px solid #c4b5fd;">
+      <div class="gq-title" style="color:#6d28d9;">🧩 Pilih SEMUA titik yang berada pada DHP:</div>
+      <button class="gq-btn" onclick="ansGQ(this,'cor','✓ Benar! A(4,3): 4+3=7≤15 ✓, x=4≥4 ✓, y=3≥3 ✓. Memenuhi semua!')">A. (4, 3)</button>
+      <button class="gq-btn" onclick="ansGQ(this,'cor','✓ Benar! B(5,7): 5+7=12≤15 ✓, x=5≥4 ✓, y=7≥3 ✓. Memenuhi semua!')">B. (5, 7)</button>
+      <button class="gq-btn" onclick="ansGQ(this,'wrg','✗ C(10,8): 10+8=18 > 15. Tidak memenuhi x+y ≤ 15.')">C. (10, 8)</button>
+      <button class="gq-btn" onclick="ansGQ(this,'wrg','✗ D(12,4): 12+4=16 > 15. Tidak memenuhi x+y ≤ 15.')">D. (12, 4)</button>
+    </div>
+    <div style="background:rgba(255,255,255,.97);border-radius:12px;padding:1rem;margin-top:10px;">
+      <div style="font-size:12px;font-weight:700;color:#6d28d9;margin-bottom:7px;">💻 Cara Menggunakan GeoGebra:</div>
+      <ol class="slist">
+        <li>Di kolom input GeoGebra, ketik: <code style="background:#ede9fe;padding:1px 6px;border-radius:4px;color:#6d28d9;">x + y ≤ 15</code> lalu tekan Enter</li>
+        <li>Ketik: <code style="background:#ede9fe;padding:1px 6px;border-radius:4px;color:#6d28d9;">x ≥ 4</code> lalu tekan Enter</li>
+        <li>Ketik: <code style="background:#ede9fe;padding:1px 6px;border-radius:4px;color:#6d28d9;">y ≥ 3</code> lalu tekan Enter</li>
+        <li>Amati daerah irisan dan identifikasi semua titik pojok!</li>
+      </ol>
+    </div>
+  </div>
+
+</div><!-- /p-grafik -->
+
+<!-- ==================== NILAI ==================== -->
+<div id="p-nilai" class="panel">
+  <div class="sco-wrap">
+    <div class="sco-circ">
+      <div class="sco-n" id="fn">0</div>
+      <div class="sco-l">NILAI</div>
+    </div>
+    <div class="sco-grid">
+      <div class="sc2"><div class="sc2-n n-cor" id="cc">0</div><div class="sc2-l">Benar</div></div>
+      <div class="sc2"><div class="sc2-n n-wrg" id="wc">0</div><div class="sc2-l">Salah</div></div>
+      <div class="sc2"><div class="sc2-n n-un" id="uc">20</div><div class="sc2-l">Belum</div></div>
+    </div>
+    <div class="smsg" id="smsg"></div>
+    <button class="rbtn" onclick="resetAll()">🔄 Ulangi Semua Soal</button>
+  </div>
+</div>
+
+</div><!-- /ca -->
+
+<!-- ======================== JAVASCRIPT ======================== -->
+<script>
+/* ---- Bintang ---- */
+const starsEl = document.getElementById('stars');
+for (let i = 0; i < 70; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  const sz = Math.random() * 2.5 + .8;
+  s.style.cssText = `width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;animation-delay:${Math.random()*5}s;animation-duration:${2+Math.random()*4}s;`;
+  starsEl.appendChild(s);
+}
+
+/* ---- Data Soal Cerita ---- */
+const soalCerita = [
+  {n:1,lvl:'C3',lc:'lc3',story:'Sebuah toko kue memproduksi brownies (x) dan bolu (y). Kapasitas oven maksimal 100 kue per hari. Jumlah brownies minimal 30. Model matematika yang tepat adalah?',opts:['x + y ≤ 100,  x ≤ 30','x + y ≤ 100,  x ≥ 30','x + y ≥ 100,  x ≤ 30','x + y ≥ 100,  x ≥ 30'],cor:1,xp:'Kapasitas oven "maksimal 100" → x+y ≤ 100. Brownies "minimal 30" → x ≥ 30. Jawaban B.'},
+  {n:2,lvl:'C4',lc:'lc4',story:'Seorang petani memiliki lahan maksimal 200 m². Ia menanam jagung (x) dan kedelai (y). Setiap jagung butuh 2 m², kedelai 1 m². Lahan tidak boleh kurang dari 50 m² untuk jagung. Sistem pertidaksamaan yang benar?',opts:['2x + y ≤ 200,  x ≥ 50','2x + y ≥ 200,  x ≤ 50','x + 2y ≤ 200,  x ≥ 50','x + 2y ≥ 200,  x ≤ 50'],cor:0,xp:'Luas: jagung 2x + kedelai y ≤ 200. Jagung tidak kurang dari 50 m² → x ≥ 50. Jawaban A.'},
+  {n:3,lvl:'C3',lc:'lc3',story:'Sebuah angkutan kota membawa maksimal 20 penumpang (dewasa x, anak y). Tarif dewasa Rp5.000, anak Rp3.000. Pendapatan minimal Rp60.000. Model dari pendapatan adalah?',opts:['5.000x + 3.000y ≥ 60.000','5.000x + 3.000y ≤ 60.000','5.000x + 3.000y = 60.000','5.000x + 3.000y > 60.000'],cor:0,xp:'Pendapatan "minimal Rp60.000" → tidak kurang dari → 5000x + 3000y ≥ 60000. Jawaban A.'},
+  {n:4,lvl:'C3',lc:'lc3',story:'Sebuah pabrik tas membuat tas ransel (x) dan selempang (y). Waktu produksi: ransel 2 jam, selempang 1 jam. Total jam kerja maksimal 40 jam per hari. Jumlah tas selempang tidak boleh lebih dari 25. Pertidaksamaan untuk selempang?',opts:['y ≤ 25','y ≥ 25','y = 25','y > 25'],cor:0,xp:'"Tidak boleh lebih dari 25" = maksimal 25 → y ≤ 25. Jawaban A.'},
+  {n:5,lvl:'C3',lc:'lc3',story:'Seorang pedagang buah memiliki modal Rp400.000. Ia membeli apel (x) @Rp10.000 dan jeruk (y) @Rp5.000. Toko hanya muat maksimal 50 buah. Model matematika untuk jumlah buah adalah?',opts:['x + y ≤ 50','x + y ≥ 50','x + y = 50','x + y < 50'],cor:0,xp:'"Maksimal 50 buah" → jumlah tidak lebih dari 50 → x + y ≤ 50. Jawaban A.'},
+  {n:6,lvl:'C4',lc:'lc4',story:'Dalam suatu acara, panitia menyiapkan hadiah: buku (x) dan pulpen (y). Jumlah hadiah minimal 100. Jumlah buku paling banyak 60. Sistem yang sesuai?',opts:['x + y ≥ 100,  x ≤ 60','x + y ≤ 100,  x ≥ 60','x + y ≥ 100,  x ≥ 60','x + y ≤ 100,  x ≤ 60'],cor:0,xp:'Minimal 100 hadiah → x+y ≥ 100. Buku paling banyak 60 → x ≤ 60. Jawaban A.'},
+  {n:7,lvl:'C4',lc:'lc4',story:'Sebuah perusahaan ekspedisi mengirim paket dengan berat total tidak lebih dari 500 kg. Paket A (x) berat 10 kg, paket B (y) berat 5 kg. Jumlah paket B minimal 20. Pertidaksamaan untuk berat adalah?',opts:['10x + 5y ≤ 500','10x + 5y ≥ 500','10x + 5y = 500','10x + 5y < 500'],cor:0,xp:'Berat total "tidak lebih dari 500 kg" → 10x + 5y ≤ 500. Jawaban A.'},
+  {n:8,lvl:'C3',lc:'lc3',story:'Sebuah taman memiliki luas maksimal 300 m² untuk taman bunga mawar (x) dan melati (y). Setiap mawar membutuhkan 2 m², melati 3 m². Jumlah mawar tidak boleh kurang dari 40. Bentuk pertidaksamaan untuk mawar?',opts:['x ≥ 40','x ≤ 40','x = 40','x > 40'],cor:0,xp:'"Tidak boleh kurang dari 40" = minimal 40 → x ≥ 40. Jawaban A.'},
+  {n:9,lvl:'C3',lc:'lc3',story:'Seorang desainer membuat kaos (x) dan jaket (y). Bahan yang tersedia 100 meter. Kaos butuh 1 m, jaket butuh 2 m. Jumlah jaket maksimal 30. Model matematika untuk jaket adalah?',opts:['y ≤ 30','y ≥ 30','y = 30','y < 30'],cor:0,xp:'"Jumlah jaket maksimal 30" → y ≤ 30. Jawaban A.'},
+  {n:10,lvl:'C5',lc:'lc5',story:'(HOTS) Sebuah kendaraan membawa barang A (x) dan B (y). Berat A = 20 kg, B = 30 kg. Kapasitas muatan ≤ 600 kg. Jumlah barang A paling sedikit 2 kali jumlah barang B. Manakah sistem yang tepat?',opts:['20x + 30y ≤ 600,  x ≥ 2y','20x + 30y ≥ 600,  x ≤ 2y','20x + 30y = 600,  x = 2y','20x + 30y < 600,  x > 2y'],cor:0,xp:'Kapasitas ≤ 600 kg → 20x+30y ≤ 600. "A paling sedikit 2 kali B" → x ≥ 2y. Jawaban A.'}
+];
+
+const latihan = [
+  {n:1,lvl:'C2',lc:'lc2',txt:'Kapasitas aula maksimal 200 orang. Manakah model matematika yang tepat?',opts:['x + y = 200','x + y ≤ 200','x + y ≥ 200','x + y < 200'],cor:1,xp:'"Kapasitas maksimal" berarti jumlah tidak melebihi 200 → x + y ≤ 200'},
+  {n:2,lvl:'C2',lc:'lc2',txt:'"Jumlah buku dan pensil yang dibeli paling sedikit 20 buah." Model yang benar adalah...',opts:['x + y ≤ 20','x + y < 20','x + y ≥ 20','x + y > 20'],cor:2,xp:'"Paling sedikit" = minimal = tidak kurang dari → tanda ≥. Jawaban: x + y ≥ 20'},
+  {n:3,lvl:'C4',lc:'lc4',txt:'Sistem: x + y ≤ 10 dan x ≥ 2. Empat siswa berpendapat Ani(3,4), Budi(1,5), Cici(8,3), Dodi(2,8) memenuhi. Pasangan titik yang BENAR adalah...',opts:['Ani dan Budi','Ani dan Dodi','Budi dan Cici','Semua benar'],cor:1,xp:'Ani(3,4): 7≤10✓ x=3≥2✓. Budi(1,5): x=1<2✗. Cici(8,3): 11>10✗. Dodi(2,8): 10≤10✓ x=2≥2✓ → Ani & Dodi benar.'},
+  {n:4,lvl:'C4',lc:'lc4',txt:'Sistem: x + y ≤ 12 dan y ≤ 4. Tanpa menggambar grafik, titik mana yang PASTI tidak berada dalam daerah penyelesaian?',opts:['(3, 4)','(5, 4)','(7, 3)','(8, 5)'],cor:3,xp:'(8,5): y=5 > 4, langsung tidak memenuhi y ≤ 4. Tidak perlu cek pertidaksamaan lain.'},
+  {n:5,lvl:'C4',lc:'lc4',txt:'Sistem I: {x+y≤10, y≤4} vs Sistem II: {x+y≤10, y≥4}. Perbedaan utama daerah penyelesaiannya adalah...',opts:['Tidak ada perbedaan','Daerah Sistem II berada di atas garis y = 4','Daerah Sistem II berada di bawah garis y = 4','Sistem II tidak memiliki penyelesaian'],cor:1,xp:'Sistem II mensyaratkan y ≥ 4 (di atas/pada garis y=4), sehingga daerahnya berada di atas garis y = 4.'},
+  {n:6,lvl:'C4',lc:'lc4',txt:'UMKM: total produksi tas (x) dan dompet (y) maksimal 100 unit, tas minimal 30. Pasangan mana yang dapat dipilih?',opts:['(20, 50)','(30, 80)','(40, 50)','(25, 60)'],cor:2,xp:'Syarat: x+y ≤ 100 dan x ≥ 30. (40,50): 90≤100✓ x=40≥30✓. (30,80): 110>100✗. Jawaban C.'},
+  {n:7,lvl:'C4',lc:'lc4',txt:'Sistem: x ≥ 3 dan y ≥ 2. Jika titik (a, b) berada pada daerah penyelesaian, pernyataan yang pasti benar adalah...',opts:['a + b ≤ 5','a ≤ 3','b ≤ 2','a ≥ 3 dan b ≥ 2'],cor:3,xp:'Definisi DHP sistem ini adalah x ≥ 3 dan y ≥ 2. Setiap titik di dalamnya pasti memenuhi kedua syarat tersebut.'},
+  {n:8,lvl:'C5',lc:'lc5',txt:'Seorang siswa mengarsir daerah DI BAWAH garis untuk pertidaksamaan x + y ≥ 8. Kesalahan siswa tersebut adalah...',opts:['Garisnya salah','Seharusnya daerah di atas garis yang diarsir','Tidak perlu arsiran','Titik potong salah'],cor:1,xp:'x+y ≥ 8 → nilai x+y ≥ 8 terjadi di ATAS garis x+y=8. Arsiran harus ke arah atas, bukan bawah.'},
+  {n:9,lvl:'C4',lc:'lc4',txt:'Sebuah perusahaan harus memproduksi sedikitnya 150 barang. Manakah kondisi yang memenuhi?',opts:['70 barang A + 60 barang B = 130','90 barang A + 50 barang B = 140','80 barang A + 70 barang B = 150','60 barang A + 50 barang B = 110'],cor:2,xp:'Syarat: x+y ≥ 150. A:130<150✗ B:140<150✗ C:150≥150✓ D:110<150✗. Hanya pilihan C.'},
+  {n:10,lvl:'C5',lc:'lc5',txt:'Empat kelompok menggambar daerah penyelesaian sistem {x+y≤10, x≥2}. Kriteria gambar yang BENAR adalah...',opts:['Mengarsir seluruh daerah di kiri garis x = 2','Mengarsir seluruh daerah di atas garis x+y = 10','Mengarsir irisan: kanan garis x=2 DAN di bawah garis x+y=10','Mengarsir seluruh bidang koordinat'],cor:2,xp:'x ≥ 2 → kanan/pada garis x=2. x+y ≤ 10 → bawah/pada garis x+y=10. Irisannya adalah daerah yang memenuhi keduanya.'}
+];
+
+/* ---- State ---- */
+let answers = new Array(20).fill(null);
+
+/* ---- Build Soal ---- */
+function buildSoalCerita() {
+  const c = document.getElementById('sc-container');
+  c.innerHTML = '';
+  soalCerita.forEach((s, i) => {
+    const d = document.createElement('div');
+    d.className = 'sq'; d.id = 'sqc' + i;
+    let os = s.opts.map((o, j) =>
+      `<li><button class="ob" onclick="ansQ(${i},'c',${j},${s.cor},this)">
+         <span class="olbl">${'ABCD'[j]}</span>${o}
+       </button></li>`).join('');
+    d.innerHTML = `
+      <div class="sq-hdr"><span class="sqn">Soal ${s.n}</span><span class="sql ${s.lc}">${s.lvl}</span></div>
+      <div class="sc-story">📖 ${s.story}</div>
+      <ul class="opts">${os}</ul>
+      <div class="fb" id="fbc${i}"></div>`;
+    c.appendChild(d);
+  });
+}
+
+function buildLatihan() {
+  const c = document.getElementById('lt-container');
+  c.innerHTML = '';
+  latihan.forEach((s, i) => {
+    const d = document.createElement('div');
+    d.className = 'sq'; d.id = 'sql' + i;
+    let os = s.opts.map((o, j) =>
+      `<li><button class="ob" onclick="ansQ(${i},'l',${j},${s.cor},this)">
+         <span class="olbl">${'ABCD'[j]}</span>${o}
+       </button></li>`).join('');
+    d.innerHTML = `
+      <div class="sq-hdr"><span class="sqn">Soal ${s.n}</span><span class="sql ${s.lc}">${s.lvl}</span></div>
+      <div class="sctx">${s.txt}</div>
+      <ul class="opts">${os}</ul>
+      <div class="fb" id="fbl${i}"></div>`;
+    c.appendChild(d);
+  });
+}
+
+/* ---- Jawab Soal ---- */
+function ansQ(idx, type, ci, co, btn) {
+  const ai = type === 'c' ? idx : idx + 10;
+  if (answers[ai] !== null) return;
+  answers[ai] = ci;
+  const pfx = type === 'c' ? 'sqc' : 'sql';
+  const card = document.getElementById(pfx + idx);
+  card.querySelectorAll('.ob').forEach((b, j) => {
+    b.disabled = true;
+    if (j === co) b.classList.add('cor');
+  });
+  const fb = document.getElementById('fb' + type + idx);
+  const data = type === 'c' ? soalCerita[idx] : latihan[idx];
+  if (ci === co) {
+    btn.classList.add('cor');
+    fb.className = 'fb cor on';
+    fb.textContent = '✓ Benar! ' + data.xp;
+  } else {
+    btn.classList.add('wrg');
+    fb.className = 'fb wrg on';
+    fb.textContent = '✗ Kurang tepat. ' + data.xp;
+  }
+  updProg(); updScore();
+}
+
+/* ---- Progress ---- */
+function updProg() {
+  const n = answers.filter(a => a !== null).length;
+  document.getElementById('pf').style.width = (n / 20 * 100) + '%';
+  document.getElementById('pl').textContent = n + ' dari 20 soal dijawab';
+}
+
+/* ---- Score ---- */
+function updScore() {
+  const allData = [...soalCerita, ...latihan];
+  const cor = answers.filter((a, i) => a !== null && a === allData[i].cor).length;
+  const wrg = answers.filter((a, i) => a !== null && a !== allData[i].cor).length;
+  const un = answers.filter(a => a === null).length;
+  const sc = Math.round(cor / 20 * 100);
+  document.getElementById('fn').textContent = sc;
+  document.getElementById('cc').textContent = cor;
+  document.getElementById('wc').textContent = wrg;
+  document.getElementById('uc').textContent = un;
+  const msgs = [
+    'Semangat! Ulangi materi dan coba lagi, kamu pasti bisa!',
+    'Cukup baik. Pelajari kembali bagian yang belum tepat.',
+    'Bagus! Pemahaman sudah baik, terus tingkatkan!',
+    'Luar biasa! Kamu menguasai SPtLDV dengan sangat baik!'
+  ];
+  const mi = sc >= 90 ? 3 : sc >= 75 ? 2 : sc >= 60 ? 1 : 0;
+  document.getElementById('smsg').textContent = msgs[mi];
+}
+
+/* ---- Tab utama ---- */
+function goTab(name, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.ntab').forEach(t => t.classList.remove('on'));
+  document.getElementById('p-' + name).classList.add('on');
+  btn.classList.add('on');
+  if (name === 'nilai') updScore();
+  if (name === 'grafik') {
+    setTimeout(() => {
+      initGeoGebra();
+      // Gambar aktivitas yang sedang aktif
+      const aktIdx = ['gakt0','gakt1','gakt2','gakt3','gakt4'].findIndex(id => {
+        const el = document.getElementById(id);
+        return el && el.classList.contains('on');
+      });
+      if (aktIdx >= 0) drawAct(aktIdx);
+    }, 150);
+  }
+}
+
+/* ---- Switch aktivitas grafik ---- */
+function switchAkt(idx, btn) {
+  document.querySelectorAll('.g-act').forEach(el => el.classList.remove('on'));
+  document.querySelectorAll('.g-tab').forEach(t => t.classList.remove('on'));
+  document.getElementById('gakt' + idx).classList.add('on');
+  btn.classList.add('on');
+  setTimeout(() => drawAct(idx), 60);
+}
+
+/* ---- Konfigurasi grafik per aktivitas ---- */
+const aktCfg = [
+  {
+    mX:14, mY:14,
+    getIneqs: i => {
+      const a1 = +v(`a${i}_1`), b1 = +v(`b${i}_1`), c1 = +v(`c${i}_1`), s1 = v(`s${i}_1`);
+      const a2 = +v(`a${i}_2`), b2 = +v(`b${i}_2`), c2 = +v(`c${i}_2`), s2 = v(`s${i}_2`);
+      return [{a:a1,b:b1,c:c1,sign:s1,color:'#1a73e8',lbl:`${a1}x+${b1}y${s1==='le'?'≤':'≥'}${c1}`},
+              {a:a2,b:b2,c:c2,sign:s2,color:'#d93025',lbl:`${a2}x+${b2}y${s2==='le'?'≤':'≥'}${c2}`}];
+    },
+    corners:[[8,2,'(8,2)'],[10,0,'(10,0)'],[0,6,'(0,6)'],[0,0,'(0,0)']],
+    cornerTxt:'(0,0), (10,0), (8,2), (0,6)'
+  },
+  {
+    mX:14, mY:14,
+    getIneqs: i => {
+      const a1 = +v(`a${i}_1`), b1 = +v(`b${i}_1`), c1 = +v(`c${i}_1`), s1 = v(`s${i}_1`);
+      const a2 = +v(`a${i}_2`), b2 = +v(`b${i}_2`), c2 = +v(`c${i}_2`), s2 = v(`s${i}_2`);
+      return [{a:a1,b:b1,c:c1,sign:s1,color:'#1a73e8',lbl:`${a1}x+${b1}y${s1==='le'?'≤':'≥'}${c1}`},
+              {a:a2,b:b2,c:c2,sign:s2,color:'#d93025',lbl:`${a2}x+${b2}y${s2==='le'?'≤':'≥'}${c2}`}];
+    },
+    corners:[[3,0,'(3,0)'],[3,9,'(3,9)'],[12,0,'(12,0)']],
+    cornerTxt:'(3,0), (3,9), (12,0)'
+  },
+  {
+    mX:14, mY:9,
+    getIneqs: i => {
+      const a1 = +v(`a${i}_1`), b1 = +v(`b${i}_1`), c1 = +v(`c${i}_1`), s1 = v(`s${i}_1`);
+      const a2 = +v(`a${i}_2`), b2 = +v(`b${i}_2`), c2 = +v(`c${i}_2`), s2 = v(`s${i}_2`);
+      return [{a:a1,b:b1,c:c1,sign:s1,color:'#1a73e8',lbl:`${a1}x+${b1}y${s1==='le'?'≤':'≥'}${c1}`},
+              {a:a2,b:b2,c:c2,sign:s2,color:'#d93025',lbl:`${a2}x+${b2}y${s2==='le'?'≤':'≥'}${c2}`}];
+    },
+    corners:[[3,5,'(3,5)'],[8,0,'(8,0)']],
+    cornerTxt:'(3,5), (8,0)'
+  },
+  {
+    mX:12, mY:10,
+    getIneqs: i => {
+      const a1 = +v(`a${i}_1`), b1 = +v(`b${i}_1`), c1 = +v(`c${i}_1`), s1 = v(`s${i}_1`);
+      const a2 = +v(`a${i}_2`), b2 = +v(`b${i}_2`), c2 = +v(`c${i}_2`), s2 = v(`s${i}_2`);
+      return [{a:a1,b:b1,c:c1,sign:s1,color:'#1a73e8',lbl:`${a1}x+${b1}y${s1==='le'?'≤':'≥'}${c1}`},
+              {a:a2,b:b2,c:c2,sign:s2,color:'#d93025',lbl:`${a2}x+${b2}y${s2==='le'?'≤':'≥'}${c2}`}];
+    },
+    corners:[[3,2,'(3,2)']],
+    cornerTxt:'(3,2) — pojok batas bawah-kiri'
+  },
+  {
+    mX:18, mY:14,
+    getIneqs: i => {
+      const a1 = +v(`a${i}_1`), b1 = +v(`b${i}_1`), c1 = +v(`c${i}_1`), s1 = v(`s${i}_1`);
+      const a2 = +v(`a${i}_2`), b2 = +v(`b${i}_2`), c2 = +v(`c${i}_2`), s2 = v(`s${i}_2`);
+      const a3 = +v(`a${i}_3`), b3 = +v(`b${i}_3`), c3 = +v(`c${i}_3`), s3 = v(`s${i}_3`);
+      return [{a:a1,b:b1,c:c1,sign:s1,color:'#1a73e8',lbl:`P1`},
+              {a:a2,b:b2,c:c2,sign:s2,color:'#d93025',lbl:`P2`},
+              {a:a3,b:b3,c:c3,sign:s3,color:'#1e8e3e',lbl:`P3`}];
+    },
+    corners:[[4,3,'(4,3)'],[4,11,'(4,11)'],[12,3,'(12,3)']],
+    cornerTxt:'(4,3), (4,11), (12,3)'
+  }
+];
+
+function v(id) {
+  const el = document.getElementById(id);
+  return el ? (el.tagName === 'SELECT' ? el.value : el.value) : '0';
+}
+
+/* ---- Gambar aktivitas ---- */
+function drawAct(idx) {
+  const cv = document.getElementById('cv' + idx);
+  if (!cv) return;
+  const cfg = aktCfg[idx];
+  const ineqs = cfg.getIneqs(idx);
+
+  // Buat fungsi fill dari ineqs
+  const fillFn = (x, y) => {
+    return ineqs.every(ineq => {
+      const val = ineq.a * x + ineq.b * y;
+      return ineq.sign === 'le' ? val <= ineq.c : val >= ineq.c;
+    });
+  };
+
+  drawCanvas(cv, {
+    mX: cfg.mX,
+    mY: cfg.mY,
+    ineqs: ineqs,
+    fill: fillFn,
+    corners: cfg.corners
+  });
+
+  // Tampilkan info
+  const ci = document.getElementById('ci' + idx);
+  if (ci) ci.textContent = 'Daerah biru = Daerah Himpunan Penyelesaian (DHP)';
+
+  const cornersEl = document.getElementById('corners' + idx);
+  const clEl = document.getElementById('corner-list' + idx);
+  if (cornersEl && clEl) {
+    cornersEl.style.display = 'block';
+    clEl.textContent = cfg.cornerTxt;
+  }
+}
+
+/* ---- Reset aktivitas ---- */
+const defaults = [
+  {a1:1,b1:1,s1:'le',c1:10, a2:1,b2:2,s2:'le',c2:12},
+  {a1:1,b1:1,s1:'le',c1:12, a2:1,b2:0,s2:'ge',c2:3},
+  {a1:1,b1:1,s1:'ge',c1:8,  a2:0,b2:1,s2:'le',c2:5},
+  {a1:1,b1:0,s1:'ge',c1:3,  a2:0,b2:1,s2:'ge',c2:2},
+  {a1:1,b1:1,s1:'le',c1:15, a2:1,b2:0,s2:'ge',c2:4, a3:0,b3:1,s3:'ge',c3:3}
+];
+
+function resetAct(idx) {
+  const d = defaults[idx];
+  const set = (id, val) => { const el = document.getElementById(id); if(el) el.value = val; };
+  set(`a${idx}_1`, d.a1); set(`b${idx}_1`, d.b1); set(`c${idx}_1`, d.c1);
+  set(`a${idx}_2`, d.a2); set(`b${idx}_2`, d.b2); set(`c${idx}_2`, d.c2);
+  if (d.a3 !== undefined) { set(`a${idx}_3`, d.a3); set(`b${idx}_3`, d.b3); set(`c${idx}_3`, d.c3); }
+  const sel1 = document.getElementById(`s${idx}_1`);
+  const sel2 = document.getElementById(`s${idx}_2`);
+  if (sel1) sel1.value = d.s1;
+  if (sel2) sel2.value = d.s2;
+  if (idx === 4) {
+    const sel3 = document.getElementById(`s${idx}_3`);
+    if (sel3) sel3.value = d.s3;
+  }
+  // Reset canvas & info
+  const cv = document.getElementById('cv' + idx);
+  if (cv) {
+    const ctx = cv.getContext('2d');
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.fillStyle = '#f8faff';
+    ctx.fillRect(0, 0, cv.width, cv.height);
+  }
+  const ci = document.getElementById('ci' + idx);
+  if (ci) ci.textContent = 'Klik "Gambar Grafik" untuk menampilkan DHP.';
+  const cornersEl = document.getElementById('corners' + idx);
+  if (cornersEl) cornersEl.style.display = 'none';
+  const ur = document.getElementById('ur' + idx);
+  if (ur) { ur.className = 'uji-result'; ur.textContent = ''; }
+}
+
+/* ---- Uji Titik ---- */
+function ujiTitik(idx) {
+  const tx = +document.getElementById('tx' + idx).value;
+  const ty = +document.getElementById('ty' + idx).value;
+  const ur = document.getElementById('ur' + idx);
+  const ineqs = aktCfg[idx].getIneqs(idx);
+
+  let allOk = true;
+  let detail = [];
+  ineqs.forEach((ineq, i) => {
+    const val = ineq.a * tx + ineq.b * ty;
+    const ok = ineq.sign === 'le' ? val <= ineq.c : val >= ineq.c;
+    const sym = ineq.sign === 'le' ? '≤' : '≥';
+    detail.push(`P${i+1}: ${ineq.a}(${tx})+${ineq.b}(${ty})=${val} ${ok ? sym+'✓' : (ineq.sign==='le'?'>':'<')+'✗'} ${ineq.c}`);
+    if (!ok) allOk = false;
+  });
+
+  ur.className = 'uji-result ' + (allOk ? 'ok' : 'no');
+  ur.innerHTML = `<strong>(${tx}, ${ty}) ${allOk ? '✓ Memenuhi DHP' : '✗ Di luar DHP'}</strong><br>${detail.join('<br>')}`;
+}
+
+/* ---- Render Canvas ---- */
+function drawCanvas(cv, cfg) {
+  const ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  const PL = 46, PR = 22, PT = 18, PB = 36;
+  const gW = W - PL - PR, gH = H - PT - PB;
+  const mX = cfg.mX, mY = cfg.mY;
+  const tx = x => PL + (x / mX) * gW;
+  const ty = y => PT + gH - (y / mY) * gH;
+
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = '#f8faff';
+  ctx.fillRect(0, 0, W, H);
+
+  // Grid
+  ctx.strokeStyle = '#e4e8f7'; ctx.lineWidth = .5;
+  for (let x = 0; x <= mX; x++) { ctx.beginPath(); ctx.moveTo(tx(x), PT); ctx.lineTo(tx(x), PT+gH); ctx.stroke(); }
+  for (let y = 0; y <= mY; y++) { ctx.beginPath(); ctx.moveTo(PL, ty(y)); ctx.lineTo(PL+gW, ty(y)); ctx.stroke(); }
+
+  // Arsiran DHP
+  if (cfg.fill) {
+    const iW = Math.floor(gW), iH = Math.floor(gH);
+    const imgData = ctx.createImageData(iW, iH);
+    for (let px = 0; px < iW; px++) {
+      for (let py = 0; py < iH; py++) {
+        const wx = (px / iW) * mX;
+        const wy = mY - (py / iH) * mY;
+        if (cfg.fill(wx, wy)) {
+          const i4 = (py * iW + px) * 4;
+          imgData.data[i4]   = 41;
+          imgData.data[i4+1] = 99;
+          imgData.data[i4+2] = 255;
+          imgData.data[i4+3] = 50;
+        }
+      }
+    }
+    ctx.putImageData(imgData, PL, PT);
+  }
+
+  // Sumbu
+  ctx.strokeStyle = '#4a5080'; ctx.lineWidth = 1.8;
+  ctx.beginPath(); ctx.moveTo(PL, ty(0)); ctx.lineTo(PL+gW, ty(0)); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(tx(0), PT); ctx.lineTo(tx(0), PT+gH); ctx.stroke();
+
+  // Panah sumbu
+  ctx.fillStyle = '#4a5080';
+  ctx.beginPath(); ctx.moveTo(PL+gW, ty(0)); ctx.lineTo(PL+gW-6,ty(0)-4); ctx.lineTo(PL+gW-6,ty(0)+4); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(tx(0), PT); ctx.lineTo(tx(0)-4,PT+6); ctx.lineTo(tx(0)+4,PT+6); ctx.fill();
+
+  // Label sumbu
+  ctx.fillStyle = '#555'; ctx.font = '10px Nunito,sans-serif';
+  ctx.textAlign = 'center';
+  for (let x = 2; x <= mX; x += 2) {
+    ctx.fillText(x, tx(x), PT+gH+15);
+    ctx.strokeStyle = '#ccc'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(tx(x), ty(0)-2); ctx.lineTo(tx(x), ty(0)+2); ctx.stroke();
+  }
+  ctx.textAlign = 'right';
+  for (let y = 2; y <= mY; y += 2) {
+    ctx.fillText(y, PL-5, ty(y)+4);
+    ctx.strokeStyle = '#ccc'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(tx(0)-2, ty(y)); ctx.lineTo(tx(0)+2, ty(y)); ctx.stroke();
+  }
+  ctx.fillStyle = '#333'; ctx.font = 'bold 11px Nunito,sans-serif';
+  ctx.textAlign = 'center'; ctx.fillText('x', PL+gW+14, ty(0)+4);
+  ctx.textAlign = 'left';   ctx.fillText('y', tx(0)+4, PT-4);
+  ctx.fillText('O', tx(0)-13, ty(0)+12);
+
+  // Garis pertidaksamaan
+  (cfg.ineqs || []).forEach(ineq => {
+    const {a, b, c, color, lbl} = ineq;
+    let pts;
+    if (b !== 0) {
+      pts = [[0, c/b], [mX, (c - a*mX)/b]];
+    } else if (a !== 0) {
+      pts = [[c/a, 0], [c/a, mY]];
+    } else return;
+
+    ctx.strokeStyle = color; ctx.lineWidth = 2.2; ctx.setLineDash([]);
+    ctx.beginPath();
+    pts.forEach(([px, py], i) => {
+      const cx = Math.max(PL-.5, Math.min(PL+gW+.5, tx(px)));
+      const cy = Math.max(PT-.5, Math.min(PT+gH+.5, ty(py)));
+      i === 0 ? ctx.moveTo(cx, cy) : ctx.lineTo(cx, cy);
+    });
+    ctx.stroke();
+
+    // Label garis
+    if (lbl) {
+      const mx = (pts[0][0] * .3 + pts[1][0] * .7);
+      const my = (pts[0][1] * .3 + pts[1][1] * .7);
+      if (mx >= 0 && mx <= mX && my >= 0 && my <= mY) {
+        ctx.font = 'bold 10px Nunito,sans-serif';
+        ctx.fillStyle = color; ctx.textAlign = 'left';
+        ctx.fillText(lbl, tx(mx)+4, ty(my)-4);
+      }
+    }
+  });
+
+  // Titik pojok
+  (cfg.corners || []).forEach(([cx, cy, lbl]) => {
+    if (cx < 0 || cx > mX || cy < 0 || cy > mY) return;
+    ctx.fillStyle = '#d93025';
+    ctx.beginPath(); ctx.arc(tx(cx), ty(cy), 5, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(tx(cx), ty(cy), 5, 0, Math.PI*2); ctx.stroke();
+    if (lbl) {
+      ctx.fillStyle = '#c00'; ctx.font = 'bold 10px Nunito,sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText(lbl, tx(cx)+7, ty(cy)-5);
+    }
+  });
+}
+
+/* ---- GeoGebra ---- */
+let ggbDone = false;
+function initGeoGebra() {
+  if (ggbDone) return;
+  ggbDone = true;
+
+  const base = {
+    appName: "graphing",
+    height: 360,
+    showToolBar: true,
+    showAlgebraInput: true,
+    showMenuBar: false,
+    enableRightClick: true,
+    enableShiftDragZoom: true,
+    showResetIcon: true,
+    language: "id"
+  };
+
+  const configs = [
+    { id:'ggb0', cmds:["x + y ≤ 10","x + 2*y ≤ 12"], xmin:-1, xmax:14, ymin:-1, ymax:14,
+      colors:[[30,100,200],[200,50,50]] },
+    { id:'ggb1', cmds:["x + y ≤ 12","x ≥ 3"], xmin:-1, xmax:14, ymin:-1, ymax:14,
+      colors:[[30,100,200],[200,50,50]] },
+    { id:'ggb2', cmds:["x + y ≥ 8","y ≤ 5"], xmin:-1, xmax:14, ymin:-1, ymax:9,
+      colors:[[30,100,200],[200,50,50]] },
+    { id:'ggb3', cmds:["x ≥ 3","y ≥ 2"], xmin:-1, xmax:12, ymin:-1, ymax:10,
+      colors:[[30,100,200],[200,50,50]] },
+    { id:'ggb4', cmds:["x + y ≤ 15","x ≥ 4","y ≥ 3"], xmin:-1, xmax:18, ymin:-1, ymax:14,
+      height:400, colors:[[30,100,200],[200,50,50],[30,160,80]] }
+  ];
+
+  configs.forEach(cfg => {
+    if (!document.getElementById(cfg.id)) return;
+    const applet = new GGBApplet({
+      ...base,
+      height: cfg.height || 360,
+      appletOnLoad: function(api) {
+        cfg.cmds.forEach((cmd, i) => {
+          const name = 'f' + (i+1);
+          api.evalCommand(name + ': ' + cmd);
+          const [r,g,b] = cfg.colors[i] || [100,100,200];
+          api.setColor(name, r, g, b);
+        });
+        api.setCoordSystem(cfg.xmin, cfg.xmax, cfg.ymin, cfg.ymax);
+      }
+    }, true);
+    applet.inject(cfg.id);
+  });
+}
+
+/* ---- Jawab pertanyaan grafik (tidak di-track score) ---- */
+function ansGQ(btn, type, msg) {
+  if (btn.disabled) return;
+  btn.classList.add(type);
+  btn.disabled = true;
+  const fb = document.createElement('div');
+  fb.style.cssText = `font-size:12px;padding:6px 10px;border-radius:7px;margin-top:4px;font-weight:500;`
+    + `background:${type==='cor'?'#f0fdf4':'#fff1f2'};color:${type==='cor'?'#14532d':'#7f1d1d'};border:1px solid ${type==='cor'?'#bbf7d0':'#fecaca'};`;
+  fb.textContent = msg;
+  btn.insertAdjacentElement('afterend', fb);
+}
+
+/* ---- Reset Semua ---- */
+function resetAll() {
+  answers = new Array(20).fill(null);
+  buildSoalCerita();
+  buildLatihan();
+  updProg(); updScore();
+  ggbDone = false;
+  // Reset semua canvas
+  for (let i = 0; i < 5; i++) resetAct(i);
+  // Kembali ke tab materi
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.ntab').forEach(t => t.classList.remove('on'));
+  document.getElementById('p-materi').classList.add('on');
+  document.querySelector('.ntab').classList.add('on');
+}
+
+/* ---- Init ---- */
+buildSoalCerita();
+buildLatihan();
+updScore();
+// Gambar aktif pertama saat panel grafik dimuat
+</script>
+
+</body>
+</html>
